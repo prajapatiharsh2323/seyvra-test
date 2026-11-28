@@ -1,0 +1,21 @@
+[package]
+name = "seyvra"
+version = "0.1.0"
+edition = "2024"
+description = "Phase 1 proof of concept: mouse-responsive wallpaper behind the Windows desktop icons"
+publish = false
+
+[dependencies]
+macroquad = "0.4.16"
+# macroquad only enables png/tga in its `image` dependency. Enabling jpeg here
+# unifies the feature set so local .jpg assets can be decoded as well.
+image = { version = "0.24", default-features = false, features = ["jpeg"] }
+
+[target.'cfg(windows)'.dependencies]
+wallopino = "0.1.1"
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
